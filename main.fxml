@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.caesarcipher.MainController"
+      styleClass="root-vbox" spacing="0">
+
+  <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+    <Label text="● ● ●" styleClass="dots"/>
+    <Label text="CAESAR CIPHER PRO" styleClass="app-title"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label text="DecodeLabs · Project 2" styleClass="top-badge"/>
+  </HBox>
+
+  <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="main-scroll">
+    <VBox spacing="20" styleClass="body-vbox">
+      <padding><Insets top="24" right="28" bottom="28" left="28"/></padding>
+
+      <VBox spacing="8">
+        <Label text="ALGORITHM" styleClass="section-label"/>
+        <HBox spacing="10">
+          <ToggleButton fx:id="btnCaesar"   text="Caesar Cipher"   styleClass="algo-btn" onAction="#onCaesar"   selected="true"/>
+          <ToggleButton fx:id="btnVigenere" text="Vigenère Cipher" styleClass="algo-btn" onAction="#onVigenere"/>
+          <ToggleButton fx:id="btnRot13"    text="ROT-13"          styleClass="algo-btn" onAction="#onRot13"/>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="keySliderBox" spacing="8">
+        <Label text="SHIFT KEY" styleClass="section-label"/>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+          <Label fx:id="keyLabel" text="3" styleClass="key-display"/>
+          <Slider fx:id="keySlider" min="1" max="25" value="3"
+                  blockIncrement="1" majorTickUnit="5" minorTickCount="4"
+                  showTickMarks="true" showTickLabels="true"
+                  HBox.hgrow="ALWAYS" styleClass="key-slider"/>
+          <Label fx:id="keyHintLabel" text="A → D" styleClass="key-hint"/>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="vigKeyBox" spacing="8" visible="false" managed="false">
+        <Label text="VIGENÈRE KEYWORD" styleClass="section-label"/>
+        <TextField fx:id="vigKeyField" promptText="Enter keyword (e.g. KEY)" styleClass="vig-field"/>
+      </VBox>
+
+      <HBox spacing="20">
+        <VBox spacing="6" alignment="CENTER" minWidth="170">
+          <Label text="CIPHER WHEEL" styleClass="section-label" alignment="CENTER"/>
+          <Canvas fx:id="cipherWheel" width="150" height="150"/>
+        </VBox>
+        <HBox spacing="16" HBox.hgrow="ALWAYS">
+          <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="INPUT TEXT" styleClass="section-label"/>
+            <TextArea fx:id="inputArea" promptText="Type or paste your text here..."
+                      styleClass="io-area" wrapText="true" prefRowCount="6"/>
+          </VBox>
+          <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="OUTPUT" styleClass="section-label"/>
+            <TextArea fx:id="outputArea" promptText="Result appears here..."
+                      styleClass="io-area,output-area" editable="false"
+                      wrapText="true" prefRowCount="6"/>
+          </VBox>
+        </HBox>
+      </HBox>
+
+      <HBox spacing="12">
+        <Button fx:id="btnEncrypt" text="🔒  Encrypt"     styleClass="btn,btn-encrypt" onAction="#onEncrypt" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="btnDecrypt" text="🔓  Decrypt"     styleClass="btn,btn-decrypt" onAction="#onDecrypt" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="btnBrute"   text="⚡ Brute Force"  styleClass="btn,btn-brute"   onAction="#onBruteForce"/>
+        <Button fx:id="btnCopy"    text="Copy"            styleClass="btn,btn-copy"    onAction="#onCopy"/>
+        <Button fx:id="btnClear"   text="Clear"           styleClass="btn,btn-clear"   onAction="#onClear"/>
+      </HBox>
+
+      <HBox styleClass="stats-bar" spacing="0">
+        <VBox styleClass="stat-cell" HBox.hgrow="ALWAYS" alignment="CENTER">
+          <Label fx:id="statChars"   text="0" styleClass="stat-val"/>
+          <Label text="Characters"   styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-cell" HBox.hgrow="ALWAYS" alignment="CENTER">
+          <Label fx:id="statWords"   text="0" styleClass="stat-val"/>
+          <Label text="Words"        styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-cell" HBox.hgrow="ALWAYS" alignment="CENTER">
+          <Label fx:id="statLetters" text="0" styleClass="stat-val"/>
+          <Label text="Letters"      styleClass="stat-lbl"/>
+        </VBox>
+        <VBox styleClass="stat-cell" HBox.hgrow="ALWAYS" alignment="CENTER">
+          <Label fx:id="statSymbols" text="0" styleClass="stat-val"/>
+          <Label text="Symbols"      styleClass="stat-lbl"/>
+        </VBox>
+      </HBox>
+
+      <VBox spacing="8">
+        <Label text="LETTER FREQUENCY ANALYSIS" styleClass="section-label"/>
+        <HBox fx:id="freqBars" alignment="BOTTOM_LEFT" spacing="2"
+              styleClass="freq-container" minHeight="65"/>
+      </VBox>
+
+      <VBox fx:id="brutePanel" spacing="8" visible="false" managed="false">
+        <Label text="⚡ BRUTE FORCE — ALL 25 KEYS" styleClass="brute-title"/>
+        <ScrollPane fitToWidth="true" prefHeight="200" styleClass="brute-scroll">
+          <VBox fx:id="bruteList" spacing="0" styleClass="brute-list"/>
+        </ScrollPane>
+      </VBox>
+
+    </VBox>
+  </ScrollPane>
+
+  <Label fx:id="toastLabel" text="" styleClass="toast"
+         visible="false" managed="false" alignment="CENTER" maxWidth="Infinity"/>
+</VBox>
